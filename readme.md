@@ -53,7 +53,7 @@ N. Virginia Region (us-east-1):-
 
 ## Architecture Overview
 
-![alt text](<WhatsApp Image 2026-02-07 at 2.33.34 PM.jpeg>)
+![alt text](<vpc img/WhatsApp Image 2026-02-07 at 2.33.34 PM.jpeg>)
 
 ## PART 1 — Create VPC-A (Mumbai Region)
 
@@ -62,18 +62,18 @@ Region: Mumbai (ap-south-1)
 
 CIDR Block: 10.0.0.0/16
 
-![alt text](<Screenshot (8).png>)
+![alt text](<vpc img/Screenshot (8).png>)
 ### Step 2: Create Two Subnets
 
 Public Subnet : CIDR(10.0.1.0/24)
 
 Private Subnet : CIDR(10.0.2.0/24)
 
-![alt text](<Screenshot (9).png>)
+![alt text](<vpc img/Screenshot (9).png>)
 ### Step 3: Create Internet Gateway
 Create an Internet Gateway (IGW)
 Attach it to VPC-A
-![alt text](<Screenshot (10).png>)
+![alt text](<vpc img/Screenshot (10).png>)
 ### Step 4: Create Route Tables
 Public Route Table
 
@@ -87,7 +87,7 @@ Private Route Table
 Keep default route only
 Associate with Private Subnet
 
-![alt text](<Screenshot (11).png>)
+![alt text](<vpc img/Screenshot (11).png>)
 ### Step 5: Launch EC2 Instances (Mumbai Region)
 Instance Name:
 
@@ -95,25 +95,25 @@ Instance Name:
 (Public Subnet)
  - App(Private subnet)
 
- ![alt text](<Screenshot (16).png>)
+ ![alt text](<vpc img/Screenshot (16).png>)
 
  ## PART 2 — Create VPC-B (N. Virginia Region)
 
  ### Step 6: Create VPC-B
 - Region: N. Virginia (us-east-1)
 - CIDR Block: 192.168.0.0/16
-![alt text](<Screenshot (12).png>)
+![alt text](<vpc img/Screenshot (12).png>)
 ### Step 7: Create Private Subnet
 
 Private Subnet : CIDR
 (192.168.1.0/24)
 
-![alt text](<Screenshot (13).png>)
+![alt text](<vpc img/Screenshot (13).png>)
 ### Step 8: Launch EC2 Instance (N. Virginia)
 Instance Name : DB
 Private subnet
 
-![alt text](<Screenshot (17).png>)
+![alt text](<vpc img/Screenshot (17).png>)
 
 ## PART 3 — Initial Connectivity Testing (Before Peering)
 ### STEP 9: SSH into Proxy Instance
@@ -130,8 +130,8 @@ ec2-user@<proxy-public-ip>
  
  Ping successful
 
- ![alt text](<Screenshot (19).png>)
- ![alt text](<Screenshot (20).png>)
+ ![alt text](<vpc img/Screenshot (19).png>)
+ ![alt text](<vpc img/Screenshot (20).png>)
 
 ### STEP 10: SCP from Proxy to App & SSH into App
 
@@ -139,15 +139,15 @@ ec2-user@<proxy-public-ip>
 scp -i key.pem key.pem ec2-user@<app-private-ip>:/home/ec2-user
 ssh -i key.pem ec2-user@<app-private-ip>
 ```
-![alt text](<Screenshot (21).png>)
-![alt text](<Screenshot (22).png>)
+![alt text](<vpc img/Screenshot (21).png>)
+![alt text](<vpc img/Screenshot (22).png>)
 ### STEP 11: Ping DB from App
 
 ```ping <db-private-ip>```
 
 Ping failed — no route & no peering connection.
 
-![alt text](<Screenshot (23).png>)
+![alt text](<vpc img/Screenshot (23).png>)
 
 ## PART 4 — Create Cross-Region VPC Peering
 
@@ -158,21 +158,21 @@ Accepter: VPC-B (N. Virginia)
 
 Accept request from N. Virginia region
 
-![alt text](<Screenshot (24).png>)
+![alt text](<vpc img/Screenshot (24).png>)
 VPC Peering successfully established.
 
-![alt text](<Screenshot (25).png>)
+![alt text](<vpc img/Screenshot (25).png>)
 ## PART 5 — Route Table Configuration
 ### STEP 13: Update Route Table of VPC-A
 
 Target: VPC Peering Connection
 
-![alt text](<Screenshot (26).png>)
+![alt text](<vpc img/Screenshot (26).png>)
 ### Update Route Table of VPC-B
 
 Target: VPC Peering Connection
 
-![alt text](<Screenshot (27).png>)
+![alt text](<vpc img/Screenshot (27).png>)
 ## PART 6 — Modify Security Group 
 **Proxy & App Instances:**
 
@@ -189,7 +189,7 @@ Allow ICMP → 192.168.0.0/16
 Allow SSH → 192.168.0.0/16
 
 
-![alt text](<Screenshot (18).png>)
+![alt text](<vpc img/Screenshot (18).png>)
 ## PART 7 — Final Connectivity Testing
 
 ### STEP 14: Ping from Proxy to DB
@@ -198,7 +198,7 @@ ping <db-private-ip>
 ```
 Ping successful.
 
-![alt text](<Screenshot (28).png>)
+![alt text](<vpc img/Screenshot (28).png>)
 ## Conclusion
 
 This project successfully demonstrates secure cross-region networking using AWS VPC Peering. It enables low-latency, private communication between workloads deployed in different AWS regions, improving security, reliability, and architectural flexibility.
